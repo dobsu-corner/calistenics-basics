@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly workout plan</title>
+<meta name="claude:search" content="A weekly bodyweight workout plan built from five saved reels: beginner calisthenics, a push workout, core moves and a plank flow. Tap a day to see its workouts, then tick off each exercise with sets, reps and easier options. Bold coral and charcoal sports-poster look, like a printed gym training card.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140d0b);--ink:light-dark(#1a1412,#f6eee9);--mut:light-dark(#6b5d57,#b9a8a0);--acc:#ff5a36;--soft:light-dark(#fff0ea,#2a1a15);--line:light-dark(#ecdcd4,#3a2821);--dark:#1a1412}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--acc);color:#fff;padding:28px 0 26px}
+.hero h1{font-size:clamp(34px,8vw,52px);font-weight:800}
+.hero p{margin:8px 0 18px;max-width:60ch;opacity:.95}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{border:0;border-radius:12px;padding:10px 4px;background:rgba(255,255,255,.16);color:#fff;text-align:center;min-height:96px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.day b{font-family:Archivo;font-size:15px}
+.day i{font-style:normal;font-size:11px;line-height:1.2}
+.day[aria-pressed=true]{background:#fff;color:var(--dark)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dots{display:flex;gap:3px}
+</style>
+<header class="hero"><div class="wrap">
+<h1>Your weekly workout plan</h1>
+<p>Five saved reels turned into one bodyweight week: 4 training days, 1 extra core day, 2 rest days. Tap a day, then tick off exercises as you go.</p>
+<div class="week" id="week"></div>
+</div></header>
+
+<style>
+.today{padding:26px 0 8px}
+.today h2{font-size:clamp(26px,6vw,36px)}
+.sub{color:var(--mut);margin:6px 0 16px}
+.card{border:2px solid var(--line);border-radius:16px;margin-bottom:18px;overflow:hidden}
+.card header{padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap}
+.card h3{font-size:22px}
+.src{font-size:13px;color:var(--mut)}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.note{padding:0 16px 10px;font-size:14px;color:var(--mut)}
+.ex{display:flex;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}
+.ex input{width:24px;height:24px;accent-color:var(--acc);flex:none}
+.ex label{flex:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;cursor:pointer}
+.ex .n{font-weight:600}
+.ex .d{font-family:Archivo;font-weight:800;color:var(--acc);white-space:nowrap}
+.ex small{flex-basis:100%;color:var(--mut);font-size:13px}
+.ex:has(input:checked) .n{text-decoration:line-through;opacity:.55}
+.bar{height:6px;background:var(--soft)}.bar span{display:block;height:100%;background:var(--acc);transition:width .3s}
+.rest{background:var(--soft);border-radius:16px;padding:22px 18px}
+.rest h3{font-size:22px;margin-bottom:6px}
+.reset{border:2px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:10px 18px;min-height:44px}
+</style>
+<main class="wrap today" id="today"></main>
+
+<style>
+.all{background:var(--dark);color:#f6eee9;padding:28px 0 36px;margin-top:20px}
+.all h2{font-size:28px;margin-bottom:6px}
+.all p{color:#cdbdb5;margin:0 0 16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.mini{background:#2a1f1b;border-radius:14px;padding:14px}
+.mini h3{font-size:18px;margin:8px 0 4px}
+.mini ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:#e6d8d1}
+</style>
+<section class="all"><div class="wrap">
+<h2>All five workouts</h2>
+<p>Exercises, sets and reps are as captioned in each reel. Where a reel gave no sets, the plan suggests some, marked "suggested".</p>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<script>
+{
+const W={
+full:{t:'Beginner calisthenics',c:'#ff5a36',src:'@fitxchlo · "if calisthenics feels impossible"',note:'Full body: core, shoulders, push.',ex:[
+['Shoulder taps','2 × 20'],['Plank to toe taps','3 × 12'],['Planche lean','30 s','Too hard? Drop to knees'],['Tuck to pike','3 × 15'],['Leg raises','3 × 15','Too hard? Single-leg raises'],['Push-ups','4 × 12','Too hard? Drop to knees'],['Diamond push-ups','3 × 12','Too hard? Drop to knees'],['Tricep extensions','2 × 10'],['Plank','45 s'],['Hollow body hold','45 s']]},
+starter:{t:'5 starter exercises',c:'#2f7fe0',src:'@caracalisthenics · "I want to start but I\'m weak"',note:'Short beginner session, mostly holds.',ex:[
+['Hollow body hold','3 × 15 s'],['Plank dips','3 × 10 each side'],['Superman hold','3 × 15 s'],['Plank toe taps','3 × 8 each side'],['Reverse plank','3 × 15 s']]},
+push:{t:'Push workout',c:'#9b3fd1',src:'@fitxchlo · "for girls with no upper body strength"',note:'No sets given in the reel: 3 rounds suggested.',ex:[
+['Bent-arm hold (on knees)','30 s'],['Scapular push-ups (on knees)','8–12'],['Reverse plank','30 s'],['Toe touches','20'],['Pike push-up negatives','3–6','Lower slowly, head toward the floor']]},
+core:{t:'Strong core, free movement',c:'#e0a100',src:'@grace_wellaging · 100-day challenge',note:'15 reps × 3 sets for every move.',ex:[
+['Push-up to hover rock back','15 × 3','Push-up, then rock back with knees hovering'],['Forearm plank to pike','15 × 3','Lift hips high, return to plank'],['Rotational side plank','15 × 3','Rotate open to a side plank, arm to the sky']]},
+flow:{t:'Plank flow to "Gas Pedal"',c:'#1aa37a',src:'@sammedeiros · follow along with the song (~1 min)',note:'No captions in this reel; moves read from the video. Stay up on your hands the whole song.',ex:[
+['Bear hold / hover','on the beat','Knees an inch off the floor'],['High plank holds','on the beat'],['Side leg sweeps','alternate','Swing one leg out to tap the floor to the side'],['Knee drives / mountain climbers','to the end','Speeds up in the last 15 s']]}};
+const D=[['Mon',['full']],['Tue',['core','flow']],['Wed',[]],['Thu',['push']],['Fri',['starter']],['Sat',['core','flow']],['Sun',[]]];
+let S={};try{S=JSON.parse(localStorage.getItem('wp-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('wp-done',JSON.stringify(S))}catch(e){}};
+let cur=(new Date().getDay()+6)%7;
+const week=document.getElementById('week'),today=document.getElementById('today');
+function drawWeek(){week.innerHTML=D.map(([d,ws],i)=>`<button class="day" data-i="${i}" aria-pressed="${i===cur}"><b>${d}</b><span class="dots">${ws.map(k=>`<span class="dot" style="background:${W[k].c}"></span>`).join('')}</span><i>${ws.length?ws.map(k=>W[k].t.split(' ')[0]).join(' + '):'Rest'}</i></button>`).join('')}
+function card(k){const w=W[k],done=w.ex.filter((_,j)=>S[k+j]).length;
+return `<article class="card"><header><div><h3>${w.t}</h3><div class="src">${w.src}</div></div><span class="tag" style="background:${w.c}">${done}/${w.ex.length} done</span></header><div class="note">${w.note}</div>${w.ex.map(([n,d,h],j)=>`<div class="ex"><input type="checkbox" id="c-${k}-${j}" data-k="${k+j}" ${S[k+j]?'checked':''}><label for="c-${k}-${j}"><span class="n">${n}</span><span class="d">${d}</span>${h?`<small>${h}</small>`:''}</label></div>`).join('')}<div class="bar"><span style="width:${done/w.ex.length*100}%"></span></div></article>`}
+function drawDay(){const [d,ws]=D[cur];today.innerHTML=`<h2>${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][cur]}</h2><p class="sub">${ws.length?ws.map(k=>W[k].t).join(' + '):'Rest day'}</p>`+(ws.length?ws.map(card).join('')+'<button class="reset" id="reset">Reset ticks for the week</button>':`<div class="rest"><h3>Rest and recover</h3>Light walk or gentle stretching. Muscles get stronger between sessions, not during them.</div>`)}
+week.addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;cur=+b.dataset.i;drawWeek();drawDay()});
+today.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;save();drawDay()});
+today.addEventListener('click',e=>{if(e.target.id==='reset'){S={};save();drawDay()}});
+document.getElementById('grid').innerHTML=Object.entries(W).map(([k,w])=>`<div class="mini"><span class="tag" style="background:${w.c}">${D.filter(x=>x[1].includes(k)).map(x=>x[0]).join(', ')}</span><h3>${w.t}</h3><ul>${w.ex.map(([n,d])=>`<li>${n} · ${d}</li>`).join('')}</ul></div>`).join('');
+drawWeek();drawDay();
+}
+</script>
+</body></html>
